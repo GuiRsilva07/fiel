@@ -1,0 +1,79 @@
+/* Fiel — "Nanquim e lavanda". Única fonte de cor do sistema: componente lê token, nunca cor literal.
+   Cada cor do escuro nasce UMA vez num --d-* e os dois blocos escuros só apontam para ele. */
+:root{
+  color-scheme:light;
+  /* Superfícies */
+  --bg-page:#F5F5F8; --bg-surface:#FFFFFF; --bg-raised:#ECECF2; --bg-sunken:#E5E5EC;
+  /* Texto */
+  --text-primary:#1A1A22; --text-secondary:#3A3A47; --text-muted:#62616F;
+  --text-on-brand:#FFFFFF; --text-on-dark:#EEEDF5;
+  /* Marca */
+  --brand:#6650E0; --brand-text:#5140C2; --brand-soft:#EFEDFC; --brand-line:#C9C1F5;
+  --brand-ink:#34333F; --brand-ink-soft:#E4E3EA; --brand-hover:#5642CF;
+  /* Estrutura */
+  --border:#DEDDE5; --border-strong:#BFBDCA; --focus-ring:#5140C2; --scrim:rgba(18,17,26,.45);
+  /* Estado */
+  --status-good:#2F6A4E; --status-good-bg:#E4EFE7;
+  --status-warn:#9C5416; --status-warn-bg:#F6E8DA;
+  --status-crit:#97292C; --status-crit-bg:#F7E1E0;
+  --status-info:#3D5570; --status-info-bg:#E4E8EF;
+  /* Gráfico: no máximo duas séries, as duas da marca */
+  --chart-1:#6650E0; --chart-2:#8A8897; --chart-grid:#E6E5EC;
+  /* Sombra */
+  --shadow-1:0 1px 2px rgba(18,17,26,.08); --shadow-2:0 4px 14px rgba(18,17,26,.12);
+
+  /* Escuro: nanquim profundo, nunca preto puro */
+  --d-bg-page:#0E0E12; --d-bg-surface:#17171D; --d-bg-raised:#22212B; --d-bg-sunken:#121216;
+  --d-text-primary:#EEEDF5; --d-text-secondary:#C3C1D1; --d-text-muted:#918FA3; --d-text-on-brand:#15122B;
+  --d-brand:#B4A8FF; --d-brand-text:#B4A8FF; --d-brand-soft:#25223B; --d-brand-line:#5A5196; --d-brand-hover:#C7BEFF;
+  --d-brand-ink:#A9A7B8; --d-brand-ink-soft:#1F1E27;
+  --d-border:#2A2933; --d-border-strong:#43414F; --d-focus-ring:#B4A8FF; --d-scrim:rgba(0,0,0,.62);
+  --d-status-good:#8FB98A; --d-status-good-bg:#16241A;
+  --d-status-warn:#D9A441; --d-status-warn-bg:#2A2114;
+  --d-status-crit:#CF6B5E; --d-status-crit-bg:#2A1816;
+  --d-status-info:#92A8C4; --d-status-info-bg:#171C24;
+  --d-chart-1:#B4A8FF; --d-chart-2:#6E6C7E; --d-chart-grid:#26252F;
+  --d-shadow-1:0 1px 2px rgba(0,0,0,.5); --d-shadow-2:0 4px 14px rgba(0,0,0,.6);
+
+  /* Espaço */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px;
+  /* Raio: quase reto de propósito */
+  --radius-sm:2px; --radius-md:3px; --radius-lg:6px;
+  /* Movimento: quatro durações, três curvas */
+  --dur-1:120ms; --dur-2:200ms; --dur-3:320ms; --dur-4:700ms;
+  --ease-out:cubic-bezier(.2,.8,.2,1); --ease-in:cubic-bezier(.4,0,1,1); --ease-spring:cubic-bezier(.34,1.4,.64,1);
+  /* Tipografia */
+  --font-sans:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --font-display:"Saira",system-ui,-apple-system,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg-page:var(--d-bg-page); --bg-surface:var(--d-bg-surface); --bg-raised:var(--d-bg-raised); --bg-sunken:var(--d-bg-sunken);
+    --text-primary:var(--d-text-primary); --text-secondary:var(--d-text-secondary); --text-muted:var(--d-text-muted); --text-on-brand:var(--d-text-on-brand);
+    --brand:var(--d-brand); --brand-text:var(--d-brand-text); --brand-soft:var(--d-brand-soft); --brand-line:var(--d-brand-line); --brand-hover:var(--d-brand-hover);
+    --brand-ink:var(--d-brand-ink); --brand-ink-soft:var(--d-brand-ink-soft);
+    --border:var(--d-border); --border-strong:var(--d-border-strong); --focus-ring:var(--d-focus-ring); --scrim:var(--d-scrim);
+    --status-good:var(--d-status-good); --status-good-bg:var(--d-status-good-bg);
+    --status-warn:var(--d-status-warn); --status-warn-bg:var(--d-status-warn-bg);
+    --status-crit:var(--d-status-crit); --status-crit-bg:var(--d-status-crit-bg);
+    --status-info:var(--d-status-info); --status-info-bg:var(--d-status-info-bg);
+    --chart-1:var(--d-chart-1); --chart-2:var(--d-chart-2); --chart-grid:var(--d-chart-grid);
+    --shadow-1:var(--d-shadow-1); --shadow-2:var(--d-shadow-2);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg-page:var(--d-bg-page); --bg-surface:var(--d-bg-surface); --bg-raised:var(--d-bg-raised); --bg-sunken:var(--d-bg-sunken);
+  --text-primary:var(--d-text-primary); --text-secondary:var(--d-text-secondary); --text-muted:var(--d-text-muted); --text-on-brand:var(--d-text-on-brand);
+  --brand:var(--d-brand); --brand-text:var(--d-brand-text); --brand-soft:var(--d-brand-soft); --brand-line:var(--d-brand-line); --brand-hover:var(--d-brand-hover);
+  --brand-ink:var(--d-brand-ink); --brand-ink-soft:var(--d-brand-ink-soft);
+  --border:var(--d-border); --border-strong:var(--d-border-strong); --focus-ring:var(--d-focus-ring); --scrim:var(--d-scrim);
+  --status-good:var(--d-status-good); --status-good-bg:var(--d-status-good-bg);
+  --status-warn:var(--d-status-warn); --status-warn-bg:var(--d-status-warn-bg);
+  --status-crit:var(--d-status-crit); --status-crit-bg:var(--d-status-crit-bg);
+  --status-info:var(--d-status-info); --status-info-bg:var(--d-status-info-bg);
+  --chart-1:var(--d-chart-1); --chart-2:var(--d-chart-2); --chart-grid:var(--d-chart-grid);
+  --shadow-1:var(--d-shadow-1); --shadow-2:var(--d-shadow-2);
+}

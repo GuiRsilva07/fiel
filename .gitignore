@@ -1,0 +1,4 @@
+/data/*.sqlite*
+/data/*.db
+.DS_Store
+/node_modules

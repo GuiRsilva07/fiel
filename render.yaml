@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: fiel
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: TZ
+        value: America/Sao_Paulo
